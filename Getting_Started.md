@@ -62,7 +62,7 @@ If you need to embed Frags in your own project, follow the next steps.
   ```
   go get github.com/theirish81/frags/ollama
   ```
-* Integrate the most basic session and run it:
+* Integrate the most basic [[session|Sessions]] and run it:
   ```go
   // instantiate the Google SDK client according to your own settings
   client := newGeminiClient() 

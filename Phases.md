@@ -1,11 +1,11 @@
 # Phases
-Sometimes the output for an entire session is too large for the output token limitations of the LLM. Other times,
-even if the size of the output is compatible, the LLM happens to be too concise. For this purpose it's possible
-to split a session into multiple phases.
+Sometimes the output for an entire [[session|Sessions]] is too large for the output token limitations of the LLM. Other
+times, even if the size of the output is compatible, the LLM happens to be too concise. For this purpose it's possible
+to split a [[session|Sessions]] session into multiple phases.
 
 Phases share the session context, and are the result of consecutive interactions. Each phase operates on a specific
-subset of the schema assigned to the session. This approach is quite useful when a high level of detail in the already
-acquired context is useful for subsequent phases.
+subset of the [[schema|Schema]] assigned to the session. This approach is quite useful when a high level of detail in
+the already  acquired context is useful for subsequent phases.
 
 ## YAML
 In this example, the session is split into two phases which will run consecutively. `nextPhasePrompt` is used as the
