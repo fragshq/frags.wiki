@@ -73,7 +73,9 @@ schema:
 ```
 
 ## Go
-Same example, but in Go.
+Same example, but in Go. Here you may appreciate one extremely important distinction: while the CLI unmarshals to a
+generic data structure (ProgMap, a thread-safe incremental map), things can be different in Go, as you're free to
+unmarshal to any map or struct you want, as long as it's been properly described by the schema.
 ```go
 frags.Schema{
 		Type:     "object",

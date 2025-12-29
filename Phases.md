@@ -105,7 +105,6 @@ sm := frags.NewSessionManager()
 					},
 				}},
 			"other_family_members": {
-
 				Type:     "array",
 				XSession: &session,
 				XPhase:   1,
