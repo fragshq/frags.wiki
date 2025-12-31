@@ -21,3 +21,9 @@ Variable evaluation can happen in multiple places:
   program. For example, the `iterateOn` field expects an array of strings.
 * Templates exclusively operate and return text, and have a recursive nature. So if the result of a template evaluation
   returns a string that contains another template, it'll be evaluated up to 3 depth levels.
+
+
+## Context carry-over
+Sessions **do not share** context. However, it's possible for a session to acquire in its own context the current
+data structure state. To do so, add the instruction: `context: true` in a session definition. This **will not** transfer
+the full context of a session to another, but simply give the LLM the ability to consult the already extracted data.
