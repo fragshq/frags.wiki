@@ -89,4 +89,6 @@ schema:
             type: string
             description: The company's competitive advantage.
 ```
-
+## Attempts
+An optional command you can set at session level. It determines how many times the runner should attempt to run
+a session if it fails.

@@ -27,3 +27,5 @@
 ### AI
 * [[LLMs|LLMs]]
 * [[Quirks and Gotchas|QaG]]
+
+### [[Licensing|Licensing]]
