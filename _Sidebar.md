@@ -16,3 +16,5 @@
 
 ## Resources and Tools
 * [[Resources|Resources]]
+* [[Functions and Collections|Functions_and_Collections]]
+* [[MCP|MCP]]
