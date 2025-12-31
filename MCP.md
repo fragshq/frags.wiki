@@ -38,7 +38,7 @@ In this example we're seeing two types of MCP servers: one is fully remote, the 
 offered by Google. The format is pretty standard and it's used by other tools like Claude.
 
 Once this is done, the MCP servers are available for frags to use. The enablement of the server in the session is simple
-and follows the same pattern you've seen in [[Functions and Collections||Functions_and_Collections]]:
+and follows the same pattern you've seen in [[Functions and Collections|Functions_and_Collections]]:
 ```yaml
 sessions:
   gh:
@@ -48,7 +48,7 @@ sessions:
         type: mcp
 ```
 
-Allowlisting and service discovery work the same as for [[Functions and Collections||Functions_and_Collections]].
+Allowlisting and service discovery work the same as for [[Functions and Collections|Functions_and_Collections]].
 
 ## Go
 MCP servers are a bit more complex than Collections.
