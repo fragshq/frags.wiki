@@ -1,8 +1,13 @@
 # Welcome to Frags
-**IMPORTANT: THIS DOCUMENTATION IS WORK IN PROGRESS AND STILL QUITE INCOMPLETE!**
+**IMPORTANT: THIS DOCUMENTATION IS WORK IN PROGRESS AND STILL Q UITE INCOMPLETE!**
 
 ## What is Frags?
-Frags is an advanced AI/LLM Agent, meant to be used as a **CLI tool** or **integrated into Golang projects**.
+Frags is an advanced AI/LLM Agent dedicated to executing complex workflows of data retrieval, transformation, extraction
+and aggregation. It is designed to be highly customizable and extensible, allowing you to integrate it with your own
+tools and processes. Its main goal is **precision and focus**, and it's a **system** dedicated to engineers and
+specialists rather than a *code-free quick fix*.
+
+Frags comes as a **CLI tool** and as a **library to be integrated into Golang projects**.
 
 ### Main features
 * **Multi LLM:** Frags supports multiple LLMs, allowing you to choose the one that best suits your needs.
