@@ -1,5 +1,5 @@
 # Welcome to Frags
-**IMPORTANT: THIS DOCUMENTATION IS WORK IN PROGRESS AND STILL Q UITE INCOMPLETE!**
+**IMPORTANT: THIS DOCUMENTATION IS WORK IN PROGRESS AND STILL QUITE INCOMPLETE!**
 
 ## What is Frags?
 Frags is an advanced AI/LLM Agent dedicated to executing complex workflows of data retrieval, transformation, extraction
