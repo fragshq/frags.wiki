@@ -18,6 +18,7 @@
 * [[Resources|Resources]]
 * [[Functions and Collections|Functions_and_Collections]]
 * [[MCP|MCP]]
+* [[Internet Search|InternetSearch]]
 
 ### Advanced
 * [[PreCalls|PreCalls]]
