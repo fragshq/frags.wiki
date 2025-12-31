@@ -29,4 +29,6 @@
 * [[LLMs|LLMs]]
 * [[Quirks and Gotchas|QaG]]
 
+### [[Examples|Examples]]
+
 ### [[Licensing|Licensing]]
