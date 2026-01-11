@@ -27,7 +27,7 @@ Create a file called `tools.json` in  the root directory of frags like this:
 In this example, we declared both the `fs` (disabled) and `postgres` collections. The `postgres` collection requires a
 `postgres_url` parameter.
 Next we need to enable the collection for a specific session, and use it.
-```
+```yaml
 sessions:
     db1:
         prePrompt: Select 3 rows from the users table in the database
