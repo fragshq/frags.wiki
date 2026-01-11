@@ -1,16 +1,22 @@
 # Transformers
-This functionality may feel updated in an year or two, but the truth is nowadays most MCP servers are *remedial
-wrappers* around REST APIs, and provide bloated information that an LLM may find difficult to use, or the mere size
-of it may pollute the context to the point of making them unusable.
-Transformers are a way to sanitize the MCP data before it is made available to LLMs.
+Transformers are a way to sanitize, transform and alter the data:
+* going INTO a function (MCP, or Collection). Trigger: `onFunctionInput`.
+* coming OUT a function (MCP, or Collection). Trigger: `onFunctionOutput`.
+* being loaded from a resource. Trigger: `onResource`.
 
 Transformers are defined outside the realm of sessions, and are triggered by hooks.
 
-Transformers main language is [JSONata](https://jsonata.org/), but scripting is also available if the Frags
-implementation enables it.
+## Operators
+* `parser`: (csv/json) if the input data is **plain text** parse the input data into a **structured output**.
+* `jsonata`: apply a [JSONata](https://jsonata.org/) expression to the structured input (currently deprecated) 
+* `jmesPath`: apply a [JMESPath](https://jmespath.org/) expression to the structured input
+* `code`: run a script against the input data, assuming the integrating application provides a scripting engine. The
+  CLI supports a vanilla JavaScript runtime.
+
+A single transformer can implement all the above operators and will be applied as a transformation chain top-down.
 
 ## YAML
-This example sanitizes GitHub pull request data:
+This example sanitizes GitHub pull request data (MCP function):
 ```yaml
 transformers:
   - name: cleanup_atlassian
@@ -23,9 +29,22 @@ transformers:
         "author": user.login
       }
 ```
-* **onFunctionOutput:** defines that the transformer will trigger at/on the output of the `search_pull_requests` function.
-  Another option is `onFunctionInput` to manipulate function inputs.
-* **jsonata:** defines the [JSONata](https://jsonata.org/) expression to apply to the output.
 
+This example loads a csv [resource](Resources.md) into memory, but first makes into a data structure so that the prompt can reference it:
+```yaml
+transformers:
+  - name: csv1
+    onResource: data/data2.csv
+    parser: csv
+    jmesPath: '[1:].{first_name: [0], last_name: [1]}'
+sessions:
+  parsed_content_into_memory:
+    prompt: |-
+      who was {{ (index .vars.data2 2).first_name }} {{ (index .vars.data2 2).last_name }}.
+    resources:
+      - identifier: data/data2.csv
+        in: vars
+        var: data2
+```
 ## Go
 Same as the YAML version, nothing special here.
