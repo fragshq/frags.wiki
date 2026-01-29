@@ -4,7 +4,7 @@ resources that are already available for the plan to use, and that is **resource
 
 Resources can be **text files** (plain text, csv, json...) or binary files (pdf).
 
-## Resource routes
+## Resource routing
 ### Ai
 As a default, a resource is simply loaded into the LLM context (`in: ai`). In this way the LLM will be capable of using
 the resource and answer questions about it.
@@ -12,7 +12,7 @@ the resource and answer questions about it.
 ### Vars
 By declaring its route as `in: vars` text files can be used by the plan as a variable. This allows to use a resource
 to control the behavior of plan. When routed to `vars`, its content will be available to expressions, such as:
-`iterateOn: vars.my_resource` or to templates, as in: `{{vars.my_resource}}`.
+`iterateOn: vars.my_resource` or to templates, as in: `{{ .vars.my_resource }}`.
 
 **Important:** if routed to `vars`, the attribute `var` with the variable name is required.
 

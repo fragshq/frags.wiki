@@ -3,8 +3,8 @@ Schema is a key component of any plan. A Frags schema, is a [JsonSchema](https:/
 in great detail the shape of the data that will be produced by the LLM.
 
 In addition to all the default fields you find in the specification, two Frags extensions are available:
-* `x-session`: defines which [[session|Sessions]] is in charge of generating that piece of data
-* `x-phase`: defines which [[phase|Phases]] of the session is in charge of generating that piece of data
+* `x-session` (required): defines which [[session|Sessions]] is in charge of generating that piece of data
+* `x-phase` (optional): defines which [[phase|Phases]] of the session is in charge of generating that piece of data
 
 **Note:** the `x-session` and `x-phase` fields can be applied ONLY at to the sub-fields of the root object.
 

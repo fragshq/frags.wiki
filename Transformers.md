@@ -10,6 +10,7 @@ Transformers are defined outside the realm of sessions, and are triggered by hoo
 * `parser`: (csv/json) if the input data is **plain text** parse the input data into a **structured output**.
 * `jsonata`: apply a [JSONata](https://jsonata.org/) expression to the structured input (currently deprecated) 
 * `jmesPath`: apply a [JMESPath](https://jmespath.org/) expression to the structured input
+* `expr`: apply an [Go Expr](https://github.com/expr-lang/expr) expression to the structured input
 * `code`: run a script against the input data, assuming the integrating application provides a scripting engine. The
   CLI supports a vanilla JavaScript runtime.
 

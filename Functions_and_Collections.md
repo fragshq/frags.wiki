@@ -10,9 +10,10 @@ The CLI obviously has a limited set of functions and collections and cannot be e
 on **activating them**.
 First off, we first need to enable the collection at the runner level. Again, functions can be sensitive, so as a
 default, everything is disabled.
-Create a file called `tools.json` in  the root directory of frags like this:
+Create a file called `tools.json` in the root directory of frags like this:
 ```json
-"collections": {
+{
+  "collections": {
     "fs": {
       "disabled": true
     },
@@ -23,6 +24,7 @@ Create a file called `tools.json` in  the root directory of frags like this:
       "disabled": false
     }
   }
+}
 ```
 In this example, we declared both the `fs` (disabled) and `postgres` collections. The `postgres` collection requires a
 `postgres_url` parameter.

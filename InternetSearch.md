@@ -12,5 +12,4 @@ Simply declare a tool with type `internet_search`.
 
 ## Notes
 * Among the existing LLMs available for Frags, only `Gemini` and `ChatGPT` support this feature.
-* It seems that Internet Search and structured results don't go well together. Perform the searches in `prePrompt` and
-  and have `prompt` doing the data preparation.
+* As internet search falls into the "tools" category, only `prePrompt` is allowed to use it.

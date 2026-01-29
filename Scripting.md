@@ -14,7 +14,7 @@ preCalls:
     description: info about the database
     code: |-
       var data = runFunction("find_meta", {"tags": ["database"]})
-      data.items
+      data.items;
 ```
 The presence of the `code` key indicates that the function is a script. The script has access to the functions and can
 invoke them using the `runFunction` function. the same capability is available in transformers.

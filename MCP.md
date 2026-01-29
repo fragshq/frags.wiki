@@ -60,10 +60,11 @@ err := mcpTool.Connect(ctx)
 where `server` is an [MCP Server Config](https://github.com/theirish81/frags/blob/main/config.go#L51)
 Next, you can have `mcpTool` provide the functions as in:
 ```go
-functions := mcpTool.Functions()
+functions := mcpTool.AsFunctions()
 ```
 Once you have collected and merged all the functions you need, you can set them to the ai implementation as in:
 ```go
 ai.SetFunctions(functions)
 ```
+and in the runner, using the option `frags.WithExternalFunctions(functions)`
 Session enablement works as described in the CLI section, as well as service discovery.

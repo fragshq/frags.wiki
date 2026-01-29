@@ -9,6 +9,7 @@ And can also contain:
 * **Components:** Reusable fragments that can be used in the plan
 * **Transformers:** special tools you can use to transform the input or the output of the integrations (MCP, tools...)
 * **Vars:** global variables to be used in the plan
+* **PreCalls:** manually configured function calls that will be triggered before the plan starts. See [PreCalls](PreCalls.md)
 
 ## YAML
 The structure is pretty easy:
