@@ -9,7 +9,7 @@ Components can be:
 
 **Notes:**
 * Prompts have access to the invoker scope. This is pretty useful for parametrization
-* If the main schema has declared `x-session` or `x-phase`, they will be used instead of the ones that may be defined in
+* If the main schema has declared `x-session`, they will be used instead of the ones that may be defined in
   the `$ref` schema. This is a variation of how JsonSchema and OpenAPI components work, but it's extremely useful in our
   case to enhance parametrization.
 * In the YAML example, note how "Prompts" is capitalized. This is because it's a predefined keyword in Frags. I know,

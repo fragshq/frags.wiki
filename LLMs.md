@@ -2,8 +2,9 @@
 Specific support for each LLM must be created and provided.
 Currently Frags supports:
 * Gemini (our main workhorse)
-* Ollama
-* ChatGPT (in progress)
+* ChatGPT
+* Anthropic
+* Ollama (limited features)
 
 You can find the implementations in the project sub-packages.
 

@@ -1,6 +1,5 @@
 # Frags Sessions (basic)
-Session are isolated contexts and are task-oriented. A session can be further broken down into multiple sub-tasks,
-called phases which share the session context.
+Session are isolated contexts and are task-oriented.
 Session output is bound to one of more schema objects using the `x-session` attribute.
 
 A session must contain:
@@ -9,7 +8,6 @@ A session must contain:
 A session **may** contain:
 * prePrompt `string|[]string`: one or more prompts to be executed before the main prompt. This prompt only enriches the
   session context but does not produce effects on the output. PrePrompts are the only prompts **allowed to invoke tools.**
-* nextPhasePrompt `string`: when multiphase is used, this prompt is used to link multiple phases.
 * timeout `string`: the maximum amount of time the session can run before it is terminated (Go duration format).
 * attempts `int`: the maximum number of attempts the session can be executed before it is terminated.
 * context: `bool`: whether the partial result should be injected in the session as context.

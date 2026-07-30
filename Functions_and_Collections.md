@@ -17,7 +17,8 @@ Create a file called `tools.json` in the root directory of frags like this:
     "fs": {
       "disabled": true
     },
-    "postgres": {
+    "pg1": {
+      "tool_type": "postgres",
       "params": {
         "postgres_url": "postgresql://dbmcp:dbmcp@host.docker.internal:5432/dbmcp"
       },
@@ -35,7 +36,7 @@ sessions:
         prePrompt: Select 3 rows from the users table in the database
         prompt: present the results as a Markdown list
         tools:
-        - name: postgres
+        - name: pg1
           type: collection
 ```
 In this example we're enabling the `postgres` collection for the `db1` session, and activating it in the prompt.
@@ -47,7 +48,7 @@ If you want to enable a collection but want to limit the functions that can be i
 be used, as in:
 ```yaml
 tools:
-    - name: postgres
+    - name: pg1
       type: collection
       allowlist:
         - postgres_query

@@ -5,37 +5,52 @@ Depending on your needs, you can get started by using the CLI tool, or embed fra
 The CLI tool is a simple way to experience what Frags can do for you.
 
 ### Installation
-* Head to the [GitHub Releases](https://github.com/theirish81/frags/releases?q=cli&expanded=true) for the CLI and
-  download the latest binary for your platform.
+* Head to the [GitHub Releases](https://github.com/theirish81/frags/releases?q=cli&expanded=true) for the CLI and download the latest binary for your platform.
 * Make the binary executable (*Nix systems: `chmod +x <file_name>`)
-* Binaries are not signed and will trigger a security alert on most systems, so you will need to bypass the security
-  check.
+* Binaries are not signed and will trigger a security alert on most systems, so you will need to bypass the security check.
 * Run the binary once to generate the configuration file `.env`
 * Configure the `.env` file with your desired settings
 
 ### Basic configuration
-The main choice to make is the `AI_ENGINE` setting. Currently supported values are: `gemini` and `ollama`.
+The main choice to make is the `AI_ENGINE` setting. Currently supported values are: `gemini`, `ollama`, `chatgpt`, `anthropic`, and `dummy`.
 
-Secondly, you will need to choose the `MODEL`. For `gemini` a possible value is `gemini-2.5-pro`, for `ollama` its our
-beloved `qwen3:latest`
+Secondly, you will need to choose the `MODEL`. Some common models based on your engine choice:
+* For `gemini`: `gemini-2.5-pro` or `gemini-2.5-flash`
+* For `ollama`: `qwen3:latest` or `llama3.2:latest`
+* For `anthropic`: `claude-sonnet-4-6` or `claude-3-5-sonnet-latest`
 
-**Note:** if you use **Google Gemini** you will need a **Google Cloud** account and a **Vertex enabled service account
-key.**
-
+**Note:** If you use **Google Gemini**, you will need a **Google Cloud** account and a **Vertex enabled service account key.**
 
 Sample configuration:
-```
+```ini
+AI_ENGINE=gemini
+MODEL=gemini-2.5-pro
+PARALLEL_WORKERS=1
+
+# Gemini-specific configuration
 GEMINI_SERVICE_ACCOUNT_PATH=gemini.json
 GEMINI_PROJECT_ID=myproject-473810
 GEMINI_LOCATION=global
-PARALLEL_WORKERS=1
-MODEL=gemini-2.5-pro
-AI_ENGINE=gemini
 
+# Anthropic-specific configuration (if AI_ENGINE=anthropic)
+# ANTHROPIC_API_KEY=sk-ant-...
+
+# ChatGPT-specific configuration (if AI_ENGINE=chatgpt)
+# CHATGPT_API_KEY=...
+# CHATGPT_BASE_URL=https://api.openai.com/v1
+
+# Ollama-specific configuration (if AI_ENGINE=ollama)
+# OLLAMA_BASE_URL=http://localhost:11434
+
+# General model parameters
 TEMPERATURE=0.6
 TOP_K=40
 TOP_P=0.9
-USE_K_FORMAT=false
+NUM_PREDICT=10000
+
+# Advanced Settings
+THINKING_LEVEL=LOW
+OAUTH_DISABLED=false
 ```
 
 ### Check
@@ -45,46 +60,72 @@ frags ask "What is the meaning of life?"
 ```
 If you receive an answer, then you're lucky!
 
+---
+
 ## Library
 If you need to embed Frags in your own project, follow the next steps.
-**Notice:** I recommend that you gain some familiarity with the CLI first to grasp the basic concepts.
+
+**Notice:** We recommend that you gain some familiarity with the CLI first to grasp the basic concepts.
 
 ### Installation
-* Download the latest Frags:
-    ```
+* Download the latest Frags library:
+    ```sh
     go get github.com/theirish81/frags
     ```
-* Choose an AI implementation between `gemini` and `ollama`:
-  ```
-  go get github.com/theirish81/frags/gemini
-  ```
-  or
-  ```
-  go get github.com/theirish81/frags/ollama
-  ```
-* Integrate the most basic [[session|Sessions]] and run it:
-  ```go
-  // instantiate the Google SDK client according to your own settings
-  client := newGeminiClient() 
-  
-  // instantiate the frags AI implementation
-  ai := gemini.NewAI(client, gemini.Config{
-            Temperature: 0.5,
-            TopK:        40,
-            TopP:        0.9,
-            Model:       "gemini-2.5-pro",
-        }, log)
-      mgr := frags.NewSessionManager()
-  
-  // define the most basic session
-  mgr.Sessions = frags.Sessions{
-      "default": {
-          Prompt: "what is the meaning of life?",
-      },
-  }
-  
-  // run it and produce a Map as result
-  runner := frags.NewRunner[frags.ProgMap](mgr, frags.NewFileResourceLoader("."), ai)
-  res, err := runner.Run(nil)
-  fmt.Println(err, (*res)["default"])
-  ```
+* Choose an AI implementation between `gemini`, `ollama`, `chatgpt`, or `anthropic`:
+    ```sh
+    go get github.com/theirish81/frags/gemini
+    ```
+    or
+    ```sh
+    go get github.com/theirish81/frags/ollama
+    ```
+
+### Basic Integration
+Integrate the most basic [[session|Sessions]] and run it:
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	"github.com/theirish81/frags"
+	"github.com/theirish81/frags/gemini"
+	"github.com/theirish81/frags/resources"
+)
+
+func main() {
+	// 1. Instantiate the Google SDK client according to your settings
+	client := newGeminiClient() 
+	
+	// 2. Instantiate the frags AI implementation
+	ai := gemini.NewAI(client, gemini.Config{
+		Temperature: 0.5,
+		TopK:        40,
+		TopP:        0.9,
+		Model:       "gemini-2.5-pro",
+	})
+	
+	// 3. Create the session manager
+	mgr := frags.NewSessionManager()
+	
+	// 4. Define and set a basic session
+	mgr.SetSession("default", frags.Session{
+		Prompt: "what is the meaning of life?",
+	})
+	
+	// 5. Initialize the runner with your session manager, resource loader, and AI implementation
+	runner := frags.NewRunner(mgr, resources.NewFileResourceLoader("."), ai)
+	
+	// 6. Run the sessions (accepts an optional context and input parameters)
+	res, err := runner.Run(context.Background(), nil)
+	if err != nil {
+		log.Fatalf("execution failed: %v", err)
+	}
+	
+	fmt.Println("Result:", res["default"])
+}
+```

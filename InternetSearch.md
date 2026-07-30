@@ -11,5 +11,5 @@ Simply declare a tool with type `internet_search`.
 ```
 
 ## Notes
-* Among the existing LLMs available for Frags, only `Gemini` and `ChatGPT` support this feature.
+* Among the existing LLMs available for Frags, only `Gemini`, `ChatGPT` and `Anthropic` support this feature.
 * As internet search falls into the "tools" category, only `prePrompt` is allowed to use it.

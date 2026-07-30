@@ -4,9 +4,8 @@ in great detail the shape of the data that will be produced by the LLM.
 
 In addition to all the default fields you find in the specification, two Frags extensions are available:
 * `x-session` (required): defines which [[session|Sessions]] is in charge of generating that piece of data
-* `x-phase` (optional): defines which [[phase|Phases]] of the session is in charge of generating that piece of data
 
-**Note:** the `x-session` and `x-phase` fields can be applied ONLY at to the sub-fields of the root object.
+**Note:** the `x-session` field can be applied ONLY at to the sub-fields of the root object.
 
 ## Structure
 At the very first level, the schema **MUST** be an object and all the children are required to have at least the
@@ -28,7 +27,6 @@ schema:
   properties:
     classification:
       x-session: s1
-      x-phase: 0
       description: the classification of the animal
       type: object
       required:
@@ -65,8 +63,7 @@ schema:
               type: string
     other_family_member:
       type: array
-      x-session: s1
-      x-phase: 1
+      x-session: s2
       description: other animals of the same family
       items:
         type: string
@@ -83,8 +80,7 @@ frags.Schema{
 		Properties: map[string]*frags.Schema{
 			"classification": {
 				Type:     "object",
-				XSession: &session,
-				XPhase:   0,
+				XSession: &session1,
 				Required: []string{"scientific_name", "common_name", "taxonomy"},
 				Properties: map[string]*frags.Schema{
 					"scientific_name": {Type: "string"},
@@ -104,10 +100,8 @@ frags.Schema{
 					},
 				}},
 			"other_family_members": {
-
 				Type:     "array",
-				XSession: &session,
-				XPhase:   1,
+				XSession: &session2,
 				Items:    &frags.Schema{Type: "string"},
 			},
 		},

@@ -9,7 +9,7 @@ function. As a default, the CLI has a JavaScript engine enabled, but it really d
 
 There are two level of preCalls:
 - **Global:** they are invoked at the runner start, before any session is created.
-- **Session:** they blong to a specific session and are invoked before the `prePrompt` phase
+- **Session:** they belong to a specific session and are invoked before the `prePrompt` phase
 
 
 ## YAML
