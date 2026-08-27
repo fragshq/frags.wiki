@@ -21,7 +21,7 @@ invoke them using the `runFunction` function. the same capability is available i
 
 ## Go
 To implement a scripting engine in Frags, implement the
-[ScriptEngine interface](https://github.com/theirish81/frags/blob/main/scripting.go) and then assign it to Runner as in:
+[ScriptEngine interface](https://github.com/fragshq/frags/blob/main/scripting.go) and then assign it to Runner as in:
 ```go
 runner := frags.NewRunner[frags.ProgMap](
 			sm,

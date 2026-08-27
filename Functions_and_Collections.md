@@ -61,7 +61,7 @@ command.
 
 ## Go
 Functions are actually managed by the AI implementation. You are required to implement and put together the
-[Functions object](https://github.com/theirish81/frags/blob/main/functions.go) and give it to the AI.
+[Functions object](https://github.com/fragshq/frags/blob/main/functions.go) and give it to the AI.
 Each function contains the definition of the function (name, input etc.), and the implementation. Please make sure to
 to also indicate a `Colleciton` in case the function belongs to one.
 Once you're set, you can assign the functions to the AI implementation of choice with:

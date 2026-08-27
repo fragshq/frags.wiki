@@ -152,7 +152,7 @@ To establish connections to an MCP server:
 ```go
 import (
     "context"
-    "github.com/theirish81/frags"
+    "github.com/fragshq/frags"
 )
 
 // Instantiate and connect to standard stdio or remote MCP servers
@@ -176,8 +176,8 @@ You can pass custom OAuth providers and cache implementations when setting up yo
 
 ```go
 import (
-    "github.com/theirish81/frags"
-    "github.com/theirish81/frags/mcpauth"
+    "github.com/fragshq/frags"
+    "github.com/fragshq/frags/mcpauth"
 )
 
 mcpTools := toolsConfig.McpServers.McpTools()

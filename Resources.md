@@ -75,7 +75,7 @@ session.Resources = []frags.Resource{
 ```
 
 To implement your own resource loader, implement the
-[`frags.ResourceLoader` interface](https://github.com/theirish81/frags/blob/main/resource_loader.go).
+[`frags.ResourceLoader` interface](https://github.com/fragshq/frags/blob/main/resource_loader.go).
 
 ## Caveats and limitations
 The nature of the usable resources depends on the LLM implementation.

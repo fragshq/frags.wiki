@@ -5,7 +5,7 @@ Depending on your needs, you can get started by using the CLI tool, or embed fra
 The CLI tool is a simple way to experience what Frags can do for you.
 
 ### Installation
-* Head to the [GitHub Releases](https://github.com/theirish81/frags/releases?q=cli&expanded=true) for the CLI and download the latest binary for your platform.
+* Head to the [GitHub Releases](https://github.com/fragshq/frags/releases?q=cli&expanded=true) for the CLI and download the latest binary for your platform.
 * Make the binary executable (*Nix systems: `chmod +x <file_name>`)
 * Binaries are not signed and will trigger a security alert on most systems, so you will need to bypass the security check.
 * Run the binary once to generate the configuration file `.env`
@@ -70,15 +70,15 @@ If you need to embed Frags in your own project, follow the next steps.
 ### Installation
 * Download the latest Frags library:
     ```sh
-    go get github.com/theirish81/frags
+    go get github.com/fragshq/frags
     ```
 * Choose an AI implementation between `gemini`, `ollama`, `chatgpt`, or `anthropic`:
     ```sh
-    go get github.com/theirish81/frags/gemini
+    go get github.com/fragshq/frags/gemini
     ```
     or
     ```sh
-    go get github.com/theirish81/frags/ollama
+    go get github.com/fragshq/frags/ollama
     ```
 
 ### Basic Integration
@@ -92,9 +92,9 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/theirish81/frags"
-	"github.com/theirish81/frags/gemini"
-	"github.com/theirish81/frags/resources"
+	"github.com/fragshq/frags"
+	"github.com/fragshq/frags/gemini"
+	"github.com/fragshq/frags/resources"
 )
 
 func main() {
