@@ -29,7 +29,7 @@
 * [[Quirks and Gotchas|QaG]]
 
 ### FML
-* [[Frags Modeling Language]Fml]
+* [[Frags Modeling Language|Fml]]
 * [Official Wiki](https://github.com/fragshq/fml/wiki)
 
 
