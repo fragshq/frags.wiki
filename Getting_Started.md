@@ -15,9 +15,9 @@ The CLI tool is a simple way to experience what Frags can do for you.
 The main choice to make is the `AI_ENGINE` setting. Currently supported values are: `gemini`, `ollama`, `chatgpt`, `anthropic`, and `dummy`.
 
 Secondly, you will need to choose the `MODEL`. Some common models based on your engine choice:
-* For `gemini`: `gemini-2.5-pro` or `gemini-2.5-flash`
+* For `gemini`: `gemini-3.1-flash-lite` or `gemini-3.5-flash`
 * For `ollama`: `qwen3:latest` or `llama3.2:latest`
-* For `anthropic`: `claude-sonnet-4-6` or `claude-3-5-sonnet-latest`
+* For `anthropic`: `claude-sonnet-5` or `claude-opus-5`
 
 **Note:** If you use **Google Gemini**, you will need a **Google Cloud** account and a **Vertex enabled service account key.**
 

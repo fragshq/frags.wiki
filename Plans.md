@@ -24,6 +24,9 @@ sessions: {}
 schema: {} # schema
 ```
 
+## FML
+You can design plans adopting the [FML (Frags Modeling Language) extension](Fml.md). It's a more compact, easier to read approach to develop Frags plans and we highly recommend it over YAML.
+
 ## Go
 ```go
 type SessionManager struct {
