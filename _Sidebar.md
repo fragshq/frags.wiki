@@ -28,6 +28,9 @@
 * [[LLMs|LLMs]]
 * [[Quirks and Gotchas|QaG]]
 
-### [[Examples|Examples]]
+### FML
+* [[Frags Modeling Language]Fml]
+* [Official Wiki](https://github.com/fragshq/fml/wiki)
+
 
 ### [[Licensing|Licensing]]
