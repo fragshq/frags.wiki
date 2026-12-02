@@ -5,10 +5,26 @@ Depending on your needs, you can get started by using the CLI tool, or embed fra
 The CLI tool is a simple way to experience what Frags can do for you.
 
 ### Installation
+
+#### Homebrew (macOS / Linux)
+```shell
+brew tap fragshq/tools
+brew install frags
+```
+
+#### Scoop (Windows)
+```powershell
+scoop bucket add fragshq https://github.com/fragshq/scoop-bucket
+scoop install fragshq/frags
+```
+
+#### Direct Download
 * Head to the [GitHub Releases](https://github.com/fragshq/frags/releases?q=cli&expanded=true) for the CLI and download the latest binary for your platform.
 * Make the binary executable (*Nix systems: `chmod +x <file_name>`)
 * Binaries are not signed and will trigger a security alert on most systems, so you will need to bypass the security check.
-* Run the binary once to generate the configuration file `.env`
+
+#### First run
+* Run `frags` once to generate the configuration file `.env`
 * Configure the `.env` file with your desired settings
 
 ### Basic configuration
@@ -24,7 +40,7 @@ Secondly, you will need to choose the `MODEL`. Some common models based on your 
 Sample configuration:
 ```ini
 AI_ENGINE=gemini
-MODEL=gemini-2.5-pro
+MODEL=gemini-3.1-flash-lite
 PARALLEL_WORKERS=1
 
 # Gemini-specific configuration
